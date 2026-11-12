@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d32">
+<title>Calculadora para mi hermano Rodri, con cariño</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="brand">CALCULADORA PARA MI HERMANO RODRI, CON CARIÑO</div><p>Introduce los datos en los campos habilitados. Los importes se calculan automáticamente.</p></header>
+<main>
+<section class="panel">
+<h1>Datos de entrada</h1>
+<p class="hint">Solo puedes editar los campos marcados como «Rellenar».</p>
+<div class="inputs">
+<label>Horas totales <small>Rellenar</small><input id="hours" type="number" min="0" step="0.01" value="176"></label>
+<label>Horas extra <small>Rellenar</small><input id="overtime" type="number" min="0" step="0.01" value="8"></label>
+<label>Horas nocturnas <small>Rellenar</small><input id="night" type="number" min="0" step="0.01" value="7"></label>
+<label>IRPF (%) <small>Rellenar</small><input id="irpf" type="number" min="0" max="100" step="0.01" value="19"></label>
+<label>Inicio del contrato <small>Rellenar · contratos eventuales</small><input id="start" type="date" value="2026-09-06"></label>
+<label>Fin del contrato <small>Rellenar · contratos eventuales</small><input id="end" type="date" value="2026-10-04"></label>
+</div>
+<div id="dateWarning" class="warning" hidden></div>
+</section>
+<section class="panel">
+<h2>Datos del cálculo</h2>
+<div class="summary"><div><span>Días de contrato</span><strong id="days">28</strong></div><div><span>Indemnización sujeta a IRPF</span><strong id="indemnity">—</strong></div></div>
+<h2>Devengos</h2>
+<div class="tablewrap"><table><thead><tr><th>Concepto</th><th>Cantidad</th><th>Precio</th><th>Total</th></tr></thead><tbody id="earnings"></tbody></table></div>
+<div class="total"><span>Total devengos</span><strong id="gross">—</strong></div>
+<h2>Deducciones</h2>
+<div class="tablewrap"><table><thead><tr><th>Concepto</th><th>Base</th><th>Tipo</th><th>Total</th></tr></thead><tbody id="deductions"></tbody></table></div>
+<div class="total"><span>Total deducciones</span><strong id="deductionTotal">—</strong></div>
+<div class="results"><div><span>Remuneración total (bruto)</span><strong id="grossFinal">—</strong></div><div class="net"><span>Remuneración neta</span><strong id="net">—</strong></div></div>
+<p class="foot">Los tipos y precios unitarios se mantienen según los valores del Excel original. Esta herramienta reproduce sus fórmulas; no sustituye la revisión de una nómina oficial.</p>
+</section>
+</main><footer>Hecha con cariño para Rodri ❤️</footer>
+<script src="script.js"></script>
+</body></html>
